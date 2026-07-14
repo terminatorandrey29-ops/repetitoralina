@@ -19,6 +19,7 @@ const CONTACTS = {
   phone: '8 902 275-29-24',
   phoneHref: '+79022752924',
   email: 'turalina123@gmail.com',
+  telegram: 'https://telegram.me/a_ahsgw',
   whatsapp: 'https://wa.me/79022752924',
 };
 
@@ -190,7 +191,7 @@ function Contacts() {
           <a href={`mailto:${CONTACTS.email}`}><Mail /> <span><small>Почта</small>{CONTACTS.email}</span><ArrowUpRight /></a>
         </div>
         <div className="messengers">
-          <div className="telegram-name"><span>Telegram</span> @a_ahsgw</div>
+          <a href={CONTACTS.telegram} aria-label="Открыть Telegram Алины"><span>Telegram <small>@a_ahsgw</small></span><ArrowUpRight /></a>
           <a href={CONTACTS.whatsapp} aria-label="Открыть WhatsApp Алины"><MessageCircle /> <span>WhatsApp</span><ArrowUpRight /></a>
         </div>
       </motion.div>
