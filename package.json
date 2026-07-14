@@ -4,9 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vinext dev",
-    "build": "vinext build && node scripts/prepare-sites.mjs",
-    "start": "vinext start"
+    "dev": "vite --config vite.static.config.ts",
+    "build": "vite build --config vite.static.config.ts && node scripts/prepare-static-sites.mjs",
+    "preview": "vite preview --config vite.static.config.ts"
   },
   "dependencies": {
     "framer-motion": "^12.38.0",
@@ -18,9 +18,7 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "latest",
-    "rolldown": "^1.1.5",
     "typescript": "latest",
-    "vinext": "latest",
     "vite": "latest"
   }
 }
