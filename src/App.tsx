@@ -1,4 +1,4 @@
-import { useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { useState, type MouseEvent, type ReactNode } from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import {
   ArrowDownRight,
@@ -60,8 +60,8 @@ function Header() {
       <a href="#top" className="logo"><span>А</span> Алина Тураева</a>
       <nav>{links.map(([name, href]) => <a key={href} href={href}>{name}</a>)}</nav>
       <a href="#contact" className="header-cta">Связаться <ArrowUpRight size={17} /></a>
-      <button className="menu-button" onClick={() => setOpen(!open)} aria-label="Открыть меню">{open ? <X /> : <Menu />}</button>
-      {open && <motion.div className="mobile-menu" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }}>{links.map(([name, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{name}</a>)}</motion.div>}
+      <button className="menu-button" onClick={() => setOpen(!open)} aria-label={open ? 'Закрыть меню' : 'Открыть меню'} aria-expanded={open} aria-controls="mobile-navigation">{open ? <X /> : <Menu />}</button>
+      {open && <motion.nav id="mobile-navigation" className="mobile-menu" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }}>{links.map(([name, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{name}</a>)}</motion.nav>}
     </motion.header>
   );
 }
@@ -81,7 +81,7 @@ function Hero() {
 
       <motion.div className="hero-portrait" initial={{ opacity: 0, scale: .86, rotate: 4 }} animate={{ opacity: 1, scale: 1, rotate: 1.8 }} transition={{ delay: .35, duration: .9, ease: [0.16, 1, 0.3, 1] }}>
         <div className="portrait-sticker sticker-top"><Heart size={16} fill="currentColor" /> Доброжелательно</div>
-        <img src="/images/alina-portrait.jpg" alt="Алина Тураева, репетитор" />
+        <img src="/images/alina-portrait.jpg" alt="Алина Тураева, репетитор" decoding="async" fetchPriority="high" />
         <div className="portrait-sticker sticker-bottom"><span>1–4</span> классы</div>
       </motion.div>
 
@@ -102,8 +102,8 @@ function About() {
       <motion.div className="section-label" {...fade}>01 — Обо мне</motion.div>
       <div className="about-grid">
         <motion.div className="about-gallery" {...fade}>
-          <img className="photo-main" src="/images/alina-city.jpg" alt="Алина в городе" loading="lazy" />
-          <motion.img className="photo-small" src="/images/alina-sun.jpg" alt="Алина на прогулке" loading="lazy" whileHover={{ rotate: 0, scale: 1.04 }} />
+          <img className="photo-main" src="/images/alina-city.jpg" alt="Алина в городе" loading="lazy" decoding="async" />
+          <motion.img className="photo-small" src="/images/alina-sun.jpg" alt="Алина на прогулке" loading="lazy" decoding="async" whileHover={{ rotate: 0, scale: 1.04 }} />
           <div className="flower-badge">🌸</div>
         </motion.div>
         <motion.div className="about-copy" {...fade} transition={{ ...fade.transition, delay: .12 }}>
@@ -180,6 +180,11 @@ function Process() {
 }
 
 function Contacts() {
+  const openTelegram = (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    window.location.assign(CONTACTS.telegram);
+  };
+
   return (
     <footer className="contacts" id="contact">
       <div className="contact-orb" />
@@ -191,7 +196,10 @@ function Contacts() {
           <a href={`tel:${CONTACTS.phoneHref}`}><Phone /> <span><small>Телефон</small>{CONTACTS.phone}</span><ArrowUpRight /></a>
           <a href={`mailto:${CONTACTS.email}`}><Mail /> <span><small>Почта</small>{CONTACTS.email}</span><ArrowUpRight /></a>
         </div>
-        <div className="messengers"><a href={CONTACTS.telegram} target="_blank" rel="noreferrer"><Send /> Telegram</a><a href={CONTACTS.whatsapp} target="_blank" rel="noreferrer"><MessageCircle /> WhatsApp</a></div>
+        <div className="messengers">
+          <a href={CONTACTS.telegram} onClick={openTelegram} aria-label="Открыть Telegram Алины" title="Открыть Telegram @a_ahsgw"><Send /> <span>Telegram <small>@a_ahsgw</small></span><ArrowUpRight /></a>
+          <a href={CONTACTS.whatsapp} aria-label="Открыть WhatsApp Алины"><MessageCircle /> <span>WhatsApp</span><ArrowUpRight /></a>
+        </div>
       </motion.div>
       <div className="footer-bottom"><span>© 2026 Алина Тураева</span><a href="#top">Наверх ↑</a></div>
     </footer>
