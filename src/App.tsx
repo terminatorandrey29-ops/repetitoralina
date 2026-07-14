@@ -11,7 +11,6 @@ import {
   Menu,
   MessageCircle,
   Phone,
-  Send,
   Sparkles,
   X,
 } from 'lucide-react';
@@ -20,7 +19,6 @@ const CONTACTS = {
   phone: '8 902 275-29-24',
   phoneHref: '+79022752924',
   email: 'turalina123@gmail.com',
-  telegram: 'https://t.me/a_ahsgw',
   whatsapp: 'https://wa.me/79022752924',
 };
 
@@ -180,11 +178,6 @@ function Process() {
 }
 
 function Contacts() {
-  const openTelegram = (event: MouseEvent<HTMLAnchorElement>) => {
-    event.preventDefault();
-    window.location.assign(CONTACTS.telegram);
-  };
-
   return (
     <footer className="contacts" id="contact">
       <div className="contact-orb" />
@@ -197,7 +190,7 @@ function Contacts() {
           <a href={`mailto:${CONTACTS.email}`}><Mail /> <span><small>Почта</small>{CONTACTS.email}</span><ArrowUpRight /></a>
         </div>
         <div className="messengers">
-          <a href={CONTACTS.telegram} onClick={openTelegram} aria-label="Открыть Telegram Алины" title="Открыть Telegram @a_ahsgw"><Send /> <span>Telegram <small>@a_ahsgw</small></span><ArrowUpRight /></a>
+          <div className="telegram-name"><span>Telegram</span> @a_ahsgw</div>
           <a href={CONTACTS.whatsapp} aria-label="Открыть WhatsApp Алины"><MessageCircle /> <span>WhatsApp</span><ArrowUpRight /></a>
         </div>
       </motion.div>

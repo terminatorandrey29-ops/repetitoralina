@@ -123,6 +123,8 @@ main { overflow-x: clip; }
 .contact-links span { min-width: 0; display: grid; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
 .contact-links small { font-size: 9px; text-transform: uppercase; letter-spacing: .12em; opacity: .55; }
 .messengers { position: relative; z-index: 4; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.telegram-name { min-height: 50px; display: flex; align-items: center; gap: 8px; padding: 13px 4px; font-size: 14px; font-weight: 700; }
+.telegram-name span { font-size: 10px; text-transform: uppercase; letter-spacing: .12em; opacity: .55; }
 .messengers a { min-height: 50px; background: #27202b; color: white; padding: 13px 20px; border-radius: 99px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; cursor: pointer; transition: transform .2s, background .2s; }
 .messengers a:hover { background: #e95f95; transform: translateY(-3px); }
 .messengers a > svg:last-child { margin-left: 4px; }
@@ -185,7 +187,7 @@ main { overflow-x: clip; }
   .location-card { border-radius: 100px 25px 25px 25px; margin-top: 50px; }
   .contact-links { grid-template-columns: 1fr; }
   .contact-links span { font-size: 12px; }
-  .messengers { flex-direction: column; }
+  .messengers { flex-direction: column; align-items: flex-start; }
   .messengers a { justify-content: center; }
   .contacts { padding-bottom: max(30px, env(safe-area-inset-bottom)); }
   .contacts h2 { font-size: clamp(43px, 13vw, 58px); overflow-wrap: anywhere; }
