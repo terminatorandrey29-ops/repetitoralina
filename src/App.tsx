@@ -24,10 +24,10 @@ const CONTACTS = {
 };
 
 const fade = {
-  initial: { opacity: 0, y: 36 },
+  initial: { opacity: 0, y: 24 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-80px' },
-  transition: { duration: 0.75, ease: [0.25, 0.1, 0.25, 1] as const },
+  viewport: { once: true, margin: '-40px' },
+  transition: { duration: 0.6, ease: [0.25, 0.1, 0.25, 1] as const },
 };
 
 function Magnetic({ children, className = '' }: { children: ReactNode; className?: string }) {
@@ -55,7 +55,7 @@ function Header() {
   const [open, setOpen] = useState(false);
   const links = [['Обо мне', '#about'], ['Занятия', '#lessons'], ['Стоимость', '#prices'], ['Контакты', '#contact']];
   return (
-    <motion.header className="header" initial={{ opacity: 0, y: -24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+    <motion.header className="header" initial={{ opacity: 0, y: -18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
       <a href="#top" className="logo"><span>А</span> Алина Тураева</a>
       <nav>{links.map(([name, href]) => <a key={href} href={href}>{name}</a>)}</nav>
       <a href="#contact" className="header-cta">Связаться <ArrowUpRight size={17} /></a>
@@ -71,21 +71,21 @@ function Hero() {
       <Header />
       <div className="hero-orb orb-one" />
       <div className="hero-orb orb-two" />
-      <motion.div className="hero-copy" initial={{ opacity: 0, y: 55 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15, duration: 0.85 }}>
+      <motion.div className="hero-copy" initial={{ opacity: 0, y: 34 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05, duration: 0.65 }}>
         <div className="eyebrow"><Sparkles size={16} /> Репетитор начальных классов</div>
         <h1>Учиться —<br /><em>легко</em> и интересно</h1>
         <p>Русский язык и математика для учеников 1–4 классов. Объясняю сложное простыми словами и помогаю поверить в свои силы.</p>
         <div className="hero-actions"><PrimaryButton /><a className="text-link" href="#about">Познакомиться ближе <ArrowDownRight size={19} /></a></div>
       </motion.div>
 
-      <motion.div className="hero-portrait" initial={{ opacity: 0, scale: .86, rotate: 4 }} animate={{ opacity: 1, scale: 1, rotate: 1.8 }} transition={{ delay: .35, duration: .9, ease: [0.16, 1, 0.3, 1] }}>
+      <motion.div className="hero-portrait" initial={{ opacity: 0, scale: .92, rotate: 3 }} animate={{ opacity: 1, scale: 1, rotate: 1.5 }} transition={{ delay: .15, duration: .7, ease: [0.16, 1, 0.3, 1] }}>
         <div className="portrait-sticker sticker-top"><Heart size={16} fill="currentColor" /> Доброжелательно</div>
         <img src="/images/alina-portrait.jpg" alt="Алина Тураева, репетитор" decoding="async" fetchPriority="high" />
         <div className="portrait-sticker sticker-bottom"><span>1–4</span> классы</div>
       </motion.div>
 
-      <motion.div className="hero-note note-left" initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .7 }}><BookOpen size={23} /><span>Все материалы<br />предоставляю</span></motion.div>
-      <motion.div className="hero-note note-right" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .8 }}><MapPin size={23} /><span>Екатеринбург<br />Шарташский рынок</span></motion.div>
+      <motion.div className="hero-note note-left" initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .45 }}><BookOpen size={23} /><span>Все материалы<br />предоставляю</span></motion.div>
+      <motion.div className="hero-note note-right" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .55 }}><MapPin size={23} /><span>Екатеринбург<br />Шарташский рынок</span></motion.div>
     </section>
   );
 }
@@ -191,8 +191,8 @@ function Contacts() {
           <a href={`mailto:${CONTACTS.email}`}><Mail /> <span><small>Почта</small>{CONTACTS.email}</span><ArrowUpRight /></a>
         </div>
         <div className="messengers">
-          <a href={CONTACTS.telegram} aria-label="Открыть Telegram Алины"><span>Telegram <small>@a_ahsgw</small></span><ArrowUpRight /></a>
-          <a href={CONTACTS.whatsapp} aria-label="Открыть WhatsApp Алины"><MessageCircle /> <span>WhatsApp</span><ArrowUpRight /></a>
+          <a href={CONTACTS.telegram} target="_blank" rel="noopener noreferrer" aria-label="Открыть Telegram Алины"><span>Telegram <small>@a_ahsgw</small></span><ArrowUpRight /></a>
+          <a href={CONTACTS.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Открыть WhatsApp Алины"><MessageCircle /> <span>WhatsApp</span><ArrowUpRight /></a>
         </div>
       </motion.div>
       <div className="footer-bottom"><span>© 2026 Алина Тураева</span><a href="#top">Наверх ↑</a></div>
